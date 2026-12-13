@@ -310,14 +310,14 @@ export function CaseStudyVisual({ slug }: { slug: string }) {
           </div>
 
           <div className="border-3 border-ink bg-paper/65 p-5">
-            <div className="relative h-52">
-              {/* Horizontal dashed gridlines */}
+            <div className="relative my-2 h-52">
+              {/* Horizontal dashed gridlines centered precisely on each tick percentage */}
               {[2500, 2000, 1500, 1000, 500, 0].map((tick) => {
                 const bottomPct = (tick / 2500) * 100;
                 return (
                   <div
                     key={tick}
-                    className="pointer-events-none absolute right-0 left-11 flex items-center"
+                    className="pointer-events-none absolute right-0 left-11 flex translate-y-1/2 items-center"
                     style={{ bottom: `${bottomPct}%` }}
                   >
                     <span className="-ml-11 w-9 pr-2 text-right font-mono text-[0.65rem] text-ink/60">
