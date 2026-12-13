@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Project } from "@/content/projects";
 
@@ -39,19 +38,6 @@ export function ProjectCard({ project }: { project: Project }) {
         </span>
         <StatusBadge status={project.status} />
       </div>
-
-      {/* Cover Photo Preview */}
-      {project.coverImage && (
-        <div className="relative aspect-[16/9] w-full overflow-hidden border-b-4 border-ink bg-night">
-          <Image
-            src={project.coverImage}
-            alt={project.coverAlt ?? project.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 480px"
-            className="object-cover object-center"
-          />
-        </div>
-      )}
 
       {/* Card Body */}
       <div className={`flex flex-1 flex-col ${main ? "p-6" : "p-5"}`}>

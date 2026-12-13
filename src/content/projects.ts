@@ -17,8 +17,6 @@ export type Project = {
   status: "Done" | "Active" | "Upgrading";
   kind: "main" | "side";
   caseStudy: boolean;
-  coverImage?: string;
-  coverAlt?: string;
   role?: string;
   timeline?: string;
   location?: string;
@@ -37,8 +35,6 @@ export const projects: Project[] = [
     status: "Done",
     kind: "main",
     caseStudy: true,
-    coverImage: "/images/projects/drone-arena.jpg",
-    coverAlt: "DJI Tello Python line-trace drone competition arena at Tokyo Denki University",
     role: "Scholarship Participant & Developer (Team 1)",
     timeline: "Jul 27 – Aug 1, 2025",
     location: "Tokyo Denki University, Tokyo, Japan",
@@ -60,8 +56,6 @@ export const projects: Project[] = [
     status: "Done",
     kind: "main",
     caseStudy: true,
-    coverImage: "/images/projects/royal-tokyo-presentation.jpg",
-    coverAlt: "Presenting the Royal Ploughing Ceremony statistical research poster in Tokyo",
     role: "Lead Data & Statistical Analyst",
     timeline: "2024 – 2025",
     location: "Presented in Mahasarakham & Tokyo",
@@ -83,8 +77,6 @@ export const projects: Project[] = [
     status: "Done",
     kind: "side",
     caseStudy: true,
-    coverImage: "/images/projects/bacteria-bronze-medal.jpg",
-    coverAlt: "Receiving the Bronze Medal on stage at the 15th SCiUS Forum",
     role: "Researcher & Statistical Analyst (Team of 3)",
     timeline: "2024 – 2025",
     location: "15th SCiUS Forum (Mahasarakham Univ. Demo School)",
