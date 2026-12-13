@@ -185,6 +185,16 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
                 >
                   GitHub ↗
                 </a>
+                {site.linkedin && (
+                  <a
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pixel-btn justify-center bg-sky text-ink"
+                  >
+                    LinkedIn ↗
+                  </a>
+                )}
                 <Link href="/#quests" className="pixel-btn justify-center bg-sun text-ink">
                   ◀ All Quests
                 </Link>

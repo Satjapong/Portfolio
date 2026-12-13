@@ -68,6 +68,16 @@ export default function Home() {
                 >
                   GitHub ↗
                 </a>
+                {site.linkedin && (
+                  <a
+                    href={site.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pixel-btn bg-sky"
+                  >
+                    LinkedIn ↗
+                  </a>
+                )}
               </div>
             </div>
 
