@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 export function QuestEmblem({ slug }: { slug: string }) {
   if (slug === "tdu-python-drone") {
     return (
@@ -142,36 +140,150 @@ export function CaseStudyVisual({ slug }: { slug: string }) {
   }
 
   if (slug === "royal-ploughing-ceremony") {
-    const tests = [
+    const rainfallBars = [
+      { label: "Short (4 kueb)", n: "n = 3", value: 1735, max: 2500, errLow: 1435, errHigh: 2035, color: "bg-lime" },
+      { label: "Medium (5 kueb)", n: "n = 5", value: 1720, max: 2500, errLow: 1435, errHigh: 2005, color: "bg-sun" },
+      { label: "Long (6 kueb)", n: "n = 3", value: 1625, max: 2500, errLow: 1535, errHigh: 1715, color: "bg-pink" },
+    ];
+
+    const matrixCols = [
+      "Rice",
+      "Water",
+      "Durian",
+      "Mangosteen",
+      "Longan",
+      "Lychee",
+      "Longkong",
+      "Rambutan",
+      "Meat",
+      "Transport",
+      "Trade",
+    ];
+
+    type Cell = { p: string; prophecy?: boolean; sig?: boolean };
+    const matrixRows: { food: string; cells: Cell[] }[] = [
       {
-        name: "Robe Length vs. Annual Rainfall",
-        method: "Kruskal–Wallis Test",
-        stat: "H = 0.679",
-        pVal: "p = 0.712",
-        verdict: "Not Significant",
-        badgeBg: "bg-sky",
-        barPct: 71,
-        note: "No statistical evidence that robe length predicts national rainfall.",
+        food: "Rice",
+        cells: [
+          { p: "0.076", prophecy: true },
+          { p: "1.000" },
+          { p: "0.283", prophecy: true },
+          { p: "0.461", prophecy: true },
+          { p: "0.933", prophecy: true },
+          { p: "0.154", prophecy: true },
+          { p: "0.109", prophecy: true },
+          { p: "0.283", prophecy: true },
+          { p: "1.000" },
+          { p: "0.160" },
+          { p: "0.765" },
+        ],
       },
       {
-        name: "Oxen Chose Water vs. Meat Exports",
-        method: "Mann–Whitney U Test",
-        stat: "U = 39",
-        pVal: "p = 0.029",
-        verdict: "p < 0.05",
-        badgeBg: "bg-sun",
-        barPct: 24,
-        note: "Statistically significant difference across observed ceremony years.",
+        food: "Corn",
+        cells: [
+          { p: "0.769", prophecy: true },
+          { p: "0.133" },
+          { p: "0.864", prophecy: true },
+          { p: "0.600", prophecy: true },
+          { p: "0.727", prophecy: true },
+          { p: "0.373", prophecy: true },
+          { p: "0.373", prophecy: true },
+          { p: "0.064", prophecy: true },
+          { p: "0.769" },
+          { p: "0.785" },
+          { p: "0.622" },
+        ],
       },
       {
-        name: "Oxen Chose Water vs. Int'l Trade",
-        method: "Mann–Whitney U Test",
-        stat: "U = 60",
-        pVal: "p = 0.019",
-        verdict: "Spurious Signal",
-        badgeBg: "bg-pink text-white",
-        barPct: 19,
-        note: "Trade is outside what the water prophecy predicts—demonstrating significance without causal alignment.",
+        food: "Mungbean",
+        cells: [
+          { p: "0.791" },
+          { p: "0.364" },
+          { p: "0.667", prophecy: true },
+          { p: "0.667", prophecy: true },
+          { p: "0.500", prophecy: true },
+          { p: "0.167", prophecy: true },
+          { p: "0.333", prophecy: true },
+          { p: "0.333", prophecy: true },
+          { p: "1.000" },
+          { p: "0.362" },
+          { p: "0.712" },
+        ],
+      },
+      {
+        food: "Sesame",
+        cells: [
+          { p: "0.143" },
+          { p: "—" },
+          { p: "0.667", prophecy: true },
+          { p: "0.667", prophecy: true },
+          { p: "0.500", prophecy: true },
+          { p: "0.167", prophecy: true },
+          { p: "0.333", prophecy: true },
+          { p: "0.333", prophecy: true },
+          { p: "0.286" },
+          { p: "0.235" },
+          { p: "0.105" },
+        ],
+      },
+      {
+        food: "Water",
+        cells: [
+          { p: "—", prophecy: true },
+          { p: "0.573", prophecy: true },
+          { p: "0.283" },
+          { p: "0.368" },
+          { p: "0.073" },
+          { p: "0.368" },
+          { p: "0.808" },
+          { p: "0.073" },
+          { p: "0.029", prophecy: true, sig: true },
+          { p: "0.799" },
+          { p: "0.019", sig: true },
+        ],
+      },
+      {
+        food: "Liquor",
+        cells: [
+          { p: "0.518" },
+          { p: "0.429" },
+          { p: "0.482" },
+          { p: "0.145" },
+          { p: "0.864" },
+          { p: "0.145" },
+          { p: "0.064" },
+          { p: "0.209" },
+          { p: "0.240" },
+          { p: "0.799", prophecy: true },
+          { p: "0.210", prophecy: true },
+        ],
+      },
+    ];
+
+    const exceptionCharts = [
+      {
+        title: "Meat Production (kilotons)",
+        stat: "U = 39 · p = 0.029",
+        badge: "SIGNIFICANT",
+        badgeClass: "bg-sun text-ink",
+        max: 1200,
+        ticks: [0, 400, 800, 1200],
+        bars: [
+          { label: "Drank water", n: "n = 5", val: 765, display: "~765", color: "bg-sky" },
+          { label: "Did not drink", n: "n = 9", val: 505, display: "~505", color: "bg-sun/75" },
+        ],
+      },
+      {
+        title: "International Export (Trillion THB)",
+        stat: "U = 60 · p = 0.019",
+        badge: "OUT OF SCOPE",
+        badgeClass: "bg-pink text-white",
+        max: 20,
+        ticks: [0, 8, 16, 20],
+        bars: [
+          { label: "Drank water", n: "n = 5", val: 16.1, display: "~16.1", color: "bg-sky" },
+          { label: "Did not drink", n: "n = 9", val: 13.0, display: "~13.0", color: "bg-sun/75" },
+        ],
       },
     ];
 
@@ -185,62 +297,206 @@ export function CaseStudyVisual({ slug }: { slug: string }) {
 
     return (
       <section className="space-y-6">
+        {/* 1. Rainfall vs Robe Length Pixel Bar Chart */}
         <div className="pixel-box bg-white p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-pixel text-[0.6rem] uppercase text-grape">Poster Charts &amp; p-Value Matrix</span>
-            <span className="border-2 border-ink bg-lime px-2 py-0.5 font-mono text-xs font-bold">
-              Original Research Figures
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-pixel text-[0.6rem] uppercase text-grape">Chart 01 · Rainfall Test</span>
+              <h3 className="mt-1 text-base font-bold text-ink">Mean Annual Rainfall (mm) by Robe Length</h3>
+            </div>
+            <span className="border-2 border-ink bg-sky px-2.5 py-1 font-mono text-xs font-bold text-ink">
+              Kruskal–Wallis: H = 0.679, p = 0.712
             </span>
           </div>
-          <figure className="overflow-hidden border-3 border-ink bg-paper">
-            <div className="border-b-3 border-ink bg-[#f8f3dc] p-2">
-              <Image
-                src="/images/projects/royal-results-charts.jpg"
-                alt="Original statistical charts from the Royal Ploughing Ceremony poster showing Kruskal-Wallis and Mann-Whitney U results"
-                width={697}
-                height={1030}
-                className="mx-auto h-auto max-h-[540px] w-auto object-contain"
-              />
+
+          <div className="border-3 border-ink bg-paper/65 p-5">
+            <div className="relative h-52">
+              {/* Horizontal dashed gridlines */}
+              {[2500, 2000, 1500, 1000, 500, 0].map((tick) => {
+                const bottomPct = (tick / 2500) * 100;
+                return (
+                  <div
+                    key={tick}
+                    className="pointer-events-none absolute right-0 left-11 flex items-center"
+                    style={{ bottom: `${bottomPct}%` }}
+                  >
+                    <span className="-ml-11 w-9 pr-2 text-right font-mono text-[0.65rem] text-ink/60">
+                      {tick}
+                    </span>
+                    <div className={`w-full border-t ${tick === 0 ? "border-t-2 border-ink" : "border-dashed border-ink/20"}`} />
+                  </div>
+                );
+              })}
+
+              {/* Bars */}
+              <div className="absolute inset-y-0 right-2 left-12 grid grid-cols-3 items-end gap-4 sm:gap-8">
+                {rainfallBars.map((b) => {
+                  const barH = (b.value / b.max) * 100;
+                  const errLowPct = (b.errLow / b.max) * 100;
+                  const errHighPct = (b.errHigh / b.max) * 100;
+                  return (
+                    <div key={b.label} className="relative flex h-full flex-col items-center justify-end">
+                      {/* Error bar whisker */}
+                      <div
+                        className="pointer-events-none absolute z-10 flex flex-col items-center justify-between"
+                        style={{ bottom: `${errLowPct}%`, height: `${errHighPct - errLowPct}%` }}
+                      >
+                        <div className="h-0.5 w-3.5 bg-ink" />
+                        <div className="w-0.5 flex-1 bg-ink" />
+                        <div className="h-0.5 w-3.5 bg-ink" />
+                      </div>
+                      {/* Pixel Bar */}
+                      <div
+                        className={`relative flex w-14 flex-col items-center justify-end border-3 border-b-0 border-ink pb-2 sm:w-20 ${b.color}`}
+                        style={{ height: `${barH}%` }}
+                      >
+                        <span className="border border-ink bg-white/90 px-1.5 py-0.5 font-mono text-[0.65rem] font-bold text-ink">
+                          {b.n}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-            <figcaption className="p-3 text-xs leading-relaxed text-ink/85">
-              Original poster results panel: Kruskal–Wallis annual rainfall comparison (H = 0.679, p = 0.712), full Mann–Whitney U p-value matrix, and meat/export plots.
-            </figcaption>
-          </figure>
+
+            {/* X-axis labels */}
+            <div className="mt-3 ml-12 mr-2 grid grid-cols-3 gap-4 text-center sm:gap-8">
+              {rainfallBars.map((b) => (
+                <div key={b.label} className="text-xs font-bold text-ink">
+                  {b.label}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className="mt-3 text-xs leading-relaxed text-ink/75">
+            Annual rainfall averages (~1,625–1,735 mm) overlap heavily across all three robe-length groups, showing no statistically significant alignment (<strong>p = 0.712 &gt; 0.05</strong>).
+          </p>
         </div>
 
+        {/* 2. Full Mann-Whitney U p-Value Heatmap Matrix */}
         <div className="pixel-box bg-white p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <span className="font-pixel text-[0.6rem] uppercase text-grape">Statistical Scorecard</span>
-            <span className="border-2 border-ink bg-paper px-2 py-0.5 font-mono text-xs font-bold">
-              Significance Threshold: α = 0.05
+            <div>
+              <span className="font-pixel text-[0.6rem] uppercase text-grape">Chart 02 · Full Test Matrix</span>
+              <h3 className="mt-1 text-base font-bold text-ink">Sacred Oxen Food vs. Official Statistics (p-Values)</h3>
+            </div>
+            <span className="border-2 border-ink bg-paper px-2.5 py-1 font-mono text-xs font-bold text-ink">
+              Mann–Whitney U · α = 0.05
             </span>
           </div>
-          <div className="space-y-3.5">
-            {tests.map((t) => (
-              <div key={t.name} className="border-3 border-ink bg-paper/70 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
+
+          <div className="overflow-x-auto border-3 border-ink">
+            <table className="w-full border-collapse text-center font-mono text-[0.7rem]">
+              <thead>
+                <tr className="bg-ink text-paper">
+                  <th className="sticky left-0 z-10 border-r-2 border-paper/30 bg-ink px-2.5 py-2 text-left font-pixel text-[0.48rem] uppercase text-sun">
+                    Oxen Food
+                  </th>
+                  {matrixCols.map((col) => (
+                    <th key={col} className="border-l border-paper/20 px-2 py-2 font-semibold whitespace-nowrap">
+                      {col}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {matrixRows.map((row) => (
+                  <tr key={row.food} className="border-t-2 border-ink">
+                    <th className="sticky left-0 z-10 border-r-2 border-ink bg-paper px-2.5 py-2 text-left font-sans text-xs font-bold text-ink">
+                      {row.food}
+                    </th>
+                    {row.cells.map((cell, i) => (
+                      <td
+                        key={`${row.food}-${matrixCols[i]}`}
+                        className={`border-l border-ink/25 px-1.5 py-2 ${
+                          cell.sig
+                            ? "bg-pink font-extrabold text-white"
+                            : cell.prophecy
+                              ? "bg-sun/30 font-semibold text-ink"
+                              : "bg-white text-ink/75"
+                        }`}
+                      >
+                        {cell.p}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-ink/80">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-3.5 w-3.5 border-2 border-ink bg-pink" />
+              <strong>p &lt; 0.05</strong> (Statistically significant)
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-3.5 w-3.5 border-2 border-ink bg-sun/35" />
+              Direct prophecy-to-indicator pair
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="inline-block h-3.5 w-3.5 border-2 border-ink bg-white" />
+              Cross-check / non-significant
+            </span>
+          </div>
+        </div>
+
+        {/* 3. Side-by-Side Significant Exception Bar Charts */}
+        <div className="pixel-box bg-white p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-pixel text-[0.6rem] uppercase text-grape">Chart 03 · Significant Signals</span>
+              <h3 className="mt-1 text-base font-bold text-ink">Water Prophecy Exceptions (p &lt; 0.05)</h3>
+            </div>
+            <span className="border-2 border-ink bg-pink px-2.5 py-1 font-pixel text-[0.48rem] uppercase text-white">
+              Significance ≠ Causation
+            </span>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {exceptionCharts.map((chart) => (
+              <div key={chart.title} className="border-3 border-ink bg-paper/65 p-4">
+                <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <div className="font-bold text-ink">{t.name}</div>
-                    <div className="font-mono text-xs text-ink/70">
-                      {t.method} · <strong>{t.stat}</strong> · <strong>{t.pVal}</strong>
-                    </div>
+                    <div className="text-sm font-bold text-ink">{chart.title}</div>
+                    <div className="font-mono text-xs text-ink/70">{chart.stat}</div>
                   </div>
-                  <span className={`border-2 border-ink px-2.5 py-1 font-pixel text-[0.5rem] uppercase ${t.badgeBg}`}>
-                    {t.verdict}
+                  <span className={`border-2 border-ink px-2 py-0.5 font-pixel text-[0.45rem] uppercase ${chart.badgeClass}`}>
+                    {chart.badge}
                   </span>
                 </div>
-                <div className="mt-3 h-3 w-full border-2 border-ink bg-white">
-                  <div
-                    className={`h-full ${t.pVal === "p = 0.712" ? "bg-sky" : "bg-pink"}`}
-                    style={{ width: `${t.barPct}%` }}
-                  />
+
+                <div className="mt-4 flex h-36 items-end justify-around border-b-2 border-ink px-4 pt-4">
+                  {chart.bars.map((bar) => (
+                    <div key={bar.label} className="flex h-full flex-col items-center justify-end">
+                      <span className="mb-1 font-mono text-[0.68rem] font-bold text-ink">{bar.display}</span>
+                      <div
+                        className={`flex w-16 items-end justify-center border-3 border-b-0 border-ink pb-1.5 ${bar.color}`}
+                        style={{ height: `${(bar.val / chart.max) * 100}%` }}
+                      >
+                        <span className="bg-white/85 px-1 font-mono text-[0.6rem] font-bold text-ink">
+                          {bar.n}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-ink/80">{t.note}</p>
+                <div className="mt-2 grid grid-cols-2 text-center text-[0.7rem] font-semibold text-ink/85">
+                  {chart.bars.map((bar) => (
+                    <span key={bar.label}>{bar.label}</span>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
+          <p className="mt-3 text-xs leading-relaxed text-ink/75">
+            While meat production (<strong>p = 0.029</strong>) and international trade (<strong>p = 0.019</strong>) were higher in years oxen drank water, international trade is outside what the water prophecy predicts—demonstrating why statistical significance must be checked against domain scope.
+          </p>
         </div>
 
+        {/* 4. Multi-Source Data Pipeline */}
         <div className="pixel-box bg-white p-6">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span className="font-pixel text-[0.6rem] uppercase text-grape">Multi-Source Data Pipeline</span>
