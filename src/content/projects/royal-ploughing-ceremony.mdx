@@ -1,0 +1,45 @@
+{/* Write in a neutral, respectful tone: this is an analysis of how well
+    two data sources line up, not a judgement of the ceremony.
+    Facts and numbers below come from the group's poster and spreadsheets.
+    Rewrite the prose in your own words; keep the numbers. */}
+
+## Overview
+
+**My role:** Lead Data & Statistical Analyst — collected and standardized the 25-year dataset from ceremony records and official government agencies, and ran the non-parametric statistical tests.
+
+Thailand's annual Royal Ploughing Ceremony makes two traditional agricultural prophecies each year: the length of the chosen cloth (*kueb*) predicts rainfall levels, and the food chosen by the sacred oxen predicts farm output, transport, and trade. Our team of three evaluated how closely these prophecies align with official Thai government statistics from 1997 to 2023.
+
+## Data
+
+We compiled a unified multi-source table with one row per ceremony year from 1997 to 2023 (BE 2540–2566), excluding 2020 and 2021 when the ceremony was cancelled due to COVID-19.
+
+| Prophecy | Compared with | Source |
+| --- | --- | --- |
+| Robe length: 4, 5 or 6 kueb | National annual rainfall (mm) | Thai Meteorological Department |
+| Oxen chose rice, corn, beans, sesame, grass | Rice and fruit production (tonnes) | Office of Agricultural Economics |
+| Oxen chose water | Rainfall, rice production, meat exports | Thai Meteorological Department, Office of Agricultural Economics |
+| Oxen chose liquor | Road accidents (transport); international trade value | Royal Thai Police, Department of Highways; Ministry of Commerce |
+
+## Method
+
+Each prophecy group contained only 3–9 observations, too small to assume a normal distribution, so we applied non-parametric hypothesis testing:
+
+- **Kruskal–Wallis test:** compares annual rainfall across the three robe-length groups (4, 5, and 6 *kueb*).
+- **Mann–Whitney U test:** compares official economic and transport indicators between years when the oxen chose a given item versus years when they did not.
+
+## Findings
+
+Overall, the ceremony prophecies did not align significantly with the official statistical outcomes:
+
+- **Robe length vs. rainfall:** no significant difference (*H* = 0.679, *p* = 0.712).
+- **Food vs. matching outputs:** most direct prophecy-to-indicator tests were not statistically significant.
+- **Spurious exceptions:** years when the oxen chose water showed higher meat production (*U* = 39, *p* = 0.029) and higher international trade (*U* = 60, *p* = 0.019). Because international trade falls outside what the water prophecy predicts, this highlights the importance of distinguishing statistical significance from causal alignment.
+
+## Recognition
+
+- **Very Good Poster Presentation Award**, 16th Science Research Conference, Mahasarakham University (February 2025)
+- **International Poster Presentation**, 7th Japan–Thailand International High School Project Conference, Tokai University Takanawadai, Tokyo (October 2024)
+
+## Ongoing Python Rework
+
+Re-implementing the full multi-source cleaning pipeline and statistical tests in Python (`pandas` and `scipy`) with reproducible notebooks, visualizations, and effect-size reporting.
