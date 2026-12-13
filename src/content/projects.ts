@@ -53,11 +53,11 @@ export const projects: Project[] = [
       "High-school group research testing ceremony prophecies from 1997–2023 against Thai government rainfall, farm, transport and trade data. Very Good Poster Presentation Award at the 16th Science Research Conference; presented in Tokyo.",
     tags: ["Data Collection", "Kruskal–Wallis", "Mann–Whitney U", "Statistics"],
     year: "2024",
-    status: "Upgrading",
+    status: "Done",
     kind: "main",
     caseStudy: true,
     role: "Lead Data & Statistical Analyst",
-    timeline: "2024 – 2025 (Python Rework Ongoing)",
+    timeline: "2024 – 2025",
     location: "Presented in Mahasarakham & Tokyo",
     outcome: "Very Good Poster Award (16th SRC)",
     metrics: [
