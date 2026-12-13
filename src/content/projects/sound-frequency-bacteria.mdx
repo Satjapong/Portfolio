@@ -1,0 +1,38 @@
+{/* Facts and statistical values below come directly from the 15th SCiUS Forum research poster. */}
+
+## Overview
+
+**My role:** Researcher & Statistical Analyst — designed the factorial exposure matrix, executed acoustic chamber trials alongside two teammates, and ran two-way ANOVA and post-hoc Tukey HSD comparisons on colony count data.
+
+While ultrasound (>20,000 Hz) has been widely studied for disrupting bacterial cells, the biological effects of **audible sound waves (20–20,000 Hz)** remain far less explored. Our research team of three investigated how different audible sound frequencies and exposure patterns affect the growth of two common bacterial species: *Escherichia coli* (Gram-negative) and *Bacillus cereus* (Gram-positive).
+
+## Experimental Design & Setup
+
+To isolate acoustic frequency and timing while holding sound pressure and growth conditions constant, we built a controlled dual-chamber laboratory protocol:
+
+- **Pre-culture:** Inoculated *E. coli* and *B. cereus* separately in 300 mL Tryptic Soy Broth (TSB) and incubated on a compact orbital shaker at 150 rpm (25°C, 24 hours). Pipetted 20 mL of culture into a 100 mL beaker for each trial.
+- **Dual Acoustic Chamber:** Placed the sample beaker inside an insulated inner chamber coupled to an outer chamber, with a speaker driven by a function generator (via BNC-to-alligator clip cable) calibrated to a constant **80 dB** sound intensity.
+- **Factorial Treatments:**
+  - **Frequencies:** 3 kHz, 6 kHz, 9 kHz, and 12 kHz, compared against an unexposed control group.
+  - **Exposure patterns:** Intermittent exposure (**5/15 min** — alternating 5 minutes of sound with 15-minute pauses over 2 hours) vs. **2-hour continuous** exposure.
+- **Colony Measurement:** Performed serial dilution and spread plating, incubated plates at 37°C for 24 hours, and quantified viable bacterial growth in `10^8 CFU/mL`.
+
+## Statistical Analysis
+
+Because the experiment crossed two independent factors—**frequency** and **exposure time pattern**—we evaluated main effects and interaction effects separately for each organism using **two-way ANOVA** (α = 0.05, 95% confidence), followed by **Tukey HSD** post-hoc testing when a significant main effect appeared:
+
+| Source of Variation | *E. coli* (*F*) | *E. coli* (*p*) | *B. cereus* (*F*) | *B. cereus* (*p*) |
+| --- | --- | --- | --- | --- |
+| **Frequency** | 5.5441 | **0.003047** | 0.462 | 0.7628 |
+| **Time pattern** | 0.2083 | 0.6526 | 2.9918 | 0.09769 |
+| **Interaction (Freq × Time)** | 1.0397 | 0.4093 | 1.3834 | 0.2721 |
+
+## Key Findings
+
+- **No measurable effect on *B. cereus*:** Neither acoustic frequency (*p* = 0.7628), exposure pattern (*p* = 0.09769), nor their interaction (*p* = 0.2721) produced a statistically significant change in *B. cereus* growth.
+- **Significant frequency effect on *E. coli*:** Sound frequency significantly influenced *E. coli* colony counts (*F* = 5.5441, *p* = 0.003047), while time pattern alone (*p* = 0.6526) and the interaction term (*p* = 0.4093) were not statistically significant.
+- **Peak growth condition:** Post-hoc Tukey HSD comparisons showed that **2-hour continuous exposure at 9 kHz (80 dB)** yielded significantly higher *E. coli* growth than other tested frequencies and the unexposed control.
+
+## Recognition
+
+- **Bronze Medal (Oral Presentation)** — 15th SCiUS Forum (2025), conducted at Mahasarakham University Demonstration School in collaboration with the Department of Biology, Faculty of Science, Mahasarakham University.

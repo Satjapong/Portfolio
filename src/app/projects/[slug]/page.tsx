@@ -57,8 +57,10 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
 
   const { default: Content } = await import(`@/content/projects/${slug}.mdx`);
 
-  const otherCaseStudies = projects.filter((p) => p.caseStudy && p.slug !== project.slug);
-  const nextQuest = otherCaseStudies[0] ?? null;
+  const caseStudies = projects.filter((p) => p.caseStudy);
+  const currentIdx = caseStudies.findIndex((p) => p.slug === project.slug);
+  const nextQuest =
+    caseStudies.length > 1 ? caseStudies[(currentIdx + 1) % caseStudies.length] : null;
 
   return (
     <>
@@ -67,7 +69,7 @@ async function CaseStudy({ params }: { params: Promise<{ slug: string }> }) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-3 text-ink">
               <span className="border-2 border-white/40 bg-white/10 px-2.5 py-1 font-pixel text-[0.5rem] uppercase text-sun">
-                Quest Log · Main Quest
+                Quest Log · {project.kind === "main" ? "Main Quest" : "Side Quest"}
               </span>
               <StatusBadge status={project.status} />
               <span className="font-pixel text-[0.55rem] text-sky">{project.year}</span>

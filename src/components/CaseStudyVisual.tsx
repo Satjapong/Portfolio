@@ -28,6 +28,35 @@ export function QuestEmblem({ slug }: { slug: string }) {
     );
   }
 
+  if (slug === "sound-frequency-bacteria") {
+    return (
+      <div className="pixel-box hidden h-32 w-32 shrink-0 place-items-center bg-lime p-3 md:grid">
+        <svg viewBox="0 0 16 16" className="h-full w-full" shapeRendering="crispEdges" aria-hidden="true">
+          {/* Acoustic wave arcs at top */}
+          <rect x="3" y="1" width="10" height="1" fill="#1d1a2f" />
+          <rect x="2" y="2" width="1" height="1" fill="#1d1a2f" />
+          <rect x="13" y="2" width="1" height="1" fill="#1d1a2f" />
+          <rect x="5" y="3" width="6" height="1" fill="#7b5cff" />
+          <rect x="4" y="4" width="1" height="1" fill="#7b5cff" />
+          <rect x="11" y="4" width="1" height="1" fill="#7b5cff" />
+          {/* Petri dish rim */}
+          <rect x="4" y="6" width="8" height="1" fill="#1d1a2f" />
+          <rect x="3" y="7" width="1" height="6" fill="#1d1a2f" />
+          <rect x="12" y="7" width="1" height="6" fill="#1d1a2f" />
+          <rect x="4" y="13" width="8" height="1" fill="#1d1a2f" />
+          {/* Agar fill */}
+          <rect x="4" y="7" width="8" height="6" fill="#fff8e7" />
+          {/* Bacterial colonies */}
+          <rect x="5" y="8" width="2" height="2" fill="#ff5fa2" />
+          <rect x="9" y="8" width="2" height="1" fill="#3ec6ff" />
+          <rect x="7" y="10" width="2" height="2" fill="#ff5fa2" />
+          <rect x="10" y="11" width="1" height="1" fill="#ffd23f" />
+          <rect x="5" y="11" width="1" height="1" fill="#3ec6ff" />
+        </svg>
+      </div>
+    );
+  }
+
   return (
     <div className="pixel-box hidden h-32 w-32 shrink-0 place-items-center bg-sun p-3 md:grid">
       <svg viewBox="0 0 16 16" className="h-full w-full" shapeRendering="crispEdges" aria-hidden="true">
@@ -204,6 +233,113 @@ export function CaseStudyVisual({ slug }: { slug: string }) {
           <p className="mt-3 text-xs leading-relaxed text-ink/75">
             Standardized 5 independent public agency datasets into a single ceremony-year table (excluding 2020–2021 COVID-19 cancellations) and selected non-parametric tests due to small group sizes (n = 3–9).
           </p>
+        </div>
+      </section>
+    );
+  }
+
+  if (slug === "sound-frequency-bacteria") {
+    const protocolSteps = [
+      { step: "01", title: "Pre-Culture", desc: "300 mL TSB on orbital shaker at 150 rpm (25°C, 24 hr)", bg: "bg-sky/25" },
+      { step: "02", title: "Acoustic Chamber", desc: "Dual-chamber speaker at 80 dB across 3, 6, 9, 12 kHz", bg: "bg-sun/35" },
+      { step: "03", title: "Exposure Modes", desc: "5/15 min intermittent vs. 2 hr continuous treatment", bg: "bg-pink/20" },
+      { step: "04", title: "Plate & ANOVA", desc: "Spread plate (37°C, 24 hr) & Two-way ANOVA + Tukey HSD", bg: "bg-lime/30" },
+    ];
+
+    const ecoliRows = [
+      { factor: "Frequency", fVal: "5.5441", pVal: "0.0030", sig: true },
+      { factor: "Time pattern", fVal: "0.2083", pVal: "0.6526", sig: false },
+      { factor: "Interaction", fVal: "1.0397", pVal: "0.4093", sig: false },
+    ];
+
+    const bcereusRows = [
+      { factor: "Frequency", fVal: "0.4620", pVal: "0.7628", sig: false },
+      { factor: "Time pattern", fVal: "2.9918", pVal: "0.0977", sig: false },
+      { factor: "Interaction", fVal: "1.3834", pVal: "0.2721", sig: false },
+    ];
+
+    return (
+      <section className="space-y-6">
+        <div className="pixel-box bg-white p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-pixel text-[0.6rem] uppercase text-grape">Lab Protocol Blueprint</span>
+            <span className="border-2 border-ink bg-lime px-2 py-0.5 font-mono text-xs font-bold">
+              Controlled 80 dB Acoustic Trials
+            </span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {protocolSteps.map((s) => (
+              <div key={s.step} className={`border-3 border-ink ${s.bg} p-3.5`}>
+                <div className="font-pixel text-[0.55rem] text-ink/70">STEP {s.step}</div>
+                <div className="mt-1.5 font-bold text-ink">{s.title}</div>
+                <p className="mt-1 text-xs leading-relaxed text-ink/80">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="pixel-box bg-white p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-pixel text-[0.6rem] uppercase text-grape">Two-way ANOVA Scorecard</span>
+            <span className="border-2 border-ink bg-paper px-2 py-0.5 font-mono text-xs font-bold">
+              Significance Threshold: α = 0.05
+            </span>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {/* E. coli */}
+            <div className="border-3 border-ink bg-pink/10 p-4">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="font-bold italic text-ink">Escherichia coli</span>
+                <span className="border-2 border-ink bg-pink px-2 py-0.5 font-pixel text-[0.48rem] text-white">
+                  1 SIG FACTOR
+                </span>
+              </div>
+              <div className="space-y-2">
+                {ecoliRows.map((r) => (
+                  <div
+                    key={r.factor}
+                    className={`flex items-center justify-between border-2 border-ink px-3 py-2 text-xs ${
+                      r.sig ? "bg-sun/55 font-bold" : "bg-white"
+                    }`}
+                  >
+                    <span>{r.factor}</span>
+                    <span className="font-mono">
+                      F={r.fVal} · <strong>p={r.pVal}</strong>
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 border-t-2 border-ink/20 pt-2.5 text-xs leading-relaxed text-ink/85">
+                <strong>Peak growth:</strong> 9 kHz continuous exposure for 2 hr significantly boosted colony counts (Tukey HSD, <strong>p = 0.003</strong>).
+              </p>
+            </div>
+
+            {/* B. cereus */}
+            <div className="border-3 border-ink bg-sky/15 p-4">
+              <div className="mb-3 flex items-center justify-between gap-2">
+                <span className="font-bold italic text-ink">Bacillus cereus</span>
+                <span className="border-2 border-ink bg-sky px-2 py-0.5 font-pixel text-[0.48rem] text-ink">
+                  ALL p &gt; 0.05
+                </span>
+              </div>
+              <div className="space-y-2">
+                {bcereusRows.map((r) => (
+                  <div
+                    key={r.factor}
+                    className="flex items-center justify-between border-2 border-ink bg-white px-3 py-2 text-xs"
+                  >
+                    <span>{r.factor}</span>
+                    <span className="font-mono">
+                      F={r.fVal} · p={r.pVal}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-3 border-t-2 border-ink/20 pt-2.5 text-xs leading-relaxed text-ink/85">
+                <strong>Result:</strong> No statistically significant difference across frequencies, exposure patterns, or interaction.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
     );

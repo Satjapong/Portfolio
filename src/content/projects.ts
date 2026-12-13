@@ -69,14 +69,24 @@ export const projects: Project[] = [
   },
   {
     slug: "sound-frequency-bacteria",
-    title: "Effect of Sound Frequency on Bacteria",
+    title: "Effect of Sound Frequency on Bacterial Growth",
     summary:
-      "High-school group experiment exposing E. coli and B. cereus to 3–12 kHz sound. Two-way ANOVA found E. coli grew most under 2 hours of 9 kHz (p = 0.003). Bronze Medal, 15th SCiUS Forum (oral presentation).",
-    tags: ["Experiment design", "Two-way ANOVA", "Tukey HSD"],
+      "Controlled microbiology experiment testing audible sound frequencies (3–12 kHz, 80 dB) and exposure patterns on E. coli and B. cereus. Two-way ANOVA found E. coli grew significantly more under 2 hours of 9 kHz (p = 0.003). Bronze Medal, 15th SCiUS Forum.",
+    tags: ["Experiment Design", "Two-way ANOVA", "Tukey HSD", "Microbiology"],
     year: "2025",
     status: "Done",
     kind: "side",
-    caseStudy: false,
+    caseStudy: true,
+    role: "Researcher & Statistical Analyst (Team of 3)",
+    timeline: "2024 – 2025",
+    location: "15th SCiUS Forum (Mahasarakham Univ. Demo School)",
+    outcome: "Bronze Medal — Oral Presentation (15th SCiUS Forum)",
+    metrics: [
+      { label: "Frequency", value: "3–12 kHz", sub: "80 dB Acoustic Chamber", color: "bg-sky" },
+      { label: "Organisms", value: "2 Species", sub: "E. coli & B. cereus", color: "bg-lime" },
+      { label: "Peak Finding", value: "p = 0.003", sub: "E. coli @ 9 kHz, 2 hr", color: "bg-pink" },
+      { label: "Award", value: "Bronze", sub: "15th SCiUS Forum (Oral)", color: "bg-sun" },
+    ],
   },
 ];
 
