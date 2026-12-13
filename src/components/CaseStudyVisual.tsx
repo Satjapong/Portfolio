@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 export function QuestEmblem({ slug }: { slug: string }) {
   if (slug === "tdu-python-drone") {
     return (
@@ -89,6 +91,51 @@ export function CaseStudyVisual({ slug }: { slug: string }) {
 
     return (
       <section className="space-y-6">
+        <div className="pixel-box bg-white p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-pixel text-[0.6rem] uppercase text-grape">Photo &amp; Evidence Gallery</span>
+            <span className="border-2 border-ink bg-sun px-2 py-0.5 font-mono text-xs font-bold">
+              Tokyo Denki University · 2025
+            </span>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <figure className="overflow-hidden border-3 border-ink bg-paper">
+              <div className="relative aspect-[16/10] w-full border-b-3 border-ink bg-night">
+                <Image
+                  src="/images/projects/drone-arena.jpg"
+                  alt="Line-trace drone competition arena at Tokyo Denki University"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 340px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="p-3 text-xs leading-relaxed text-ink/85">
+                <span className="mr-1.5 inline-block border border-ink bg-sky px-1.5 py-0.5 font-pixel text-[0.45rem]">
+                  FIG 01
+                </span>
+                Line-trace competition arena with multi-color floor tracks and live Python flight testing.
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden border-3 border-ink bg-paper">
+              <div className="relative aspect-[16/10] w-full border-b-3 border-ink bg-night">
+                <Image
+                  src="/images/projects/drone-team.jpg"
+                  alt="Team 1 holding First Place certificates at TDU International Workshop Summer 2025"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 340px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="p-3 text-xs leading-relaxed text-ink/85">
+                <span className="mr-1.5 inline-block border border-ink bg-sun px-1.5 py-0.5 font-pixel text-[0.45rem]">
+                  FIG 02
+                </span>
+                International Team 1 (Japan, Taiwan, USA, Thailand) with First Place Line Trace certificates.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
         <div className="pixel-box bg-white p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="font-pixel text-[0.6rem] uppercase text-grape">System Blueprint</span>
@@ -185,6 +232,51 @@ export function CaseStudyVisual({ slug }: { slug: string }) {
       <section className="space-y-6">
         <div className="pixel-box bg-white p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-pixel text-[0.6rem] uppercase text-grape">Photo &amp; Research Visuals</span>
+            <span className="border-2 border-ink bg-sky px-2 py-0.5 font-mono text-xs font-bold">
+              Tokyo Conference &amp; Poster Results
+            </span>
+          </div>
+          <div className="space-y-4">
+            <figure className="overflow-hidden border-3 border-ink bg-paper">
+              <div className="relative aspect-[16/10] w-full border-b-3 border-ink bg-night">
+                <Image
+                  src="/images/projects/royal-tokyo-presentation.jpg"
+                  alt="Presenting the Royal Ploughing Ceremony research poster in Tokyo"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 640px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="p-3 text-xs leading-relaxed text-ink/85">
+                <span className="mr-1.5 inline-block border border-ink bg-sun px-1.5 py-0.5 font-pixel text-[0.45rem]">
+                  FIG 01
+                </span>
+                Presenting the research poster in English at the 7th Japan–Thailand International High School Project Conference, Tokai University Takanawadai, Tokyo (2024).
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden border-3 border-ink bg-paper">
+              <div className="border-b-3 border-ink bg-[#f8f3dc] p-2">
+                <Image
+                  src="/images/projects/royal-results-charts.jpg"
+                  alt="Original statistical charts from the Royal Ploughing Ceremony poster showing Kruskal-Wallis and Mann-Whitney U results"
+                  width={697}
+                  height={1030}
+                  className="mx-auto h-auto max-h-[540px] w-auto object-contain"
+                />
+              </div>
+              <figcaption className="p-3 text-xs leading-relaxed text-ink/85">
+                <span className="mr-1.5 inline-block border border-ink bg-lime px-1.5 py-0.5 font-pixel text-[0.45rem]">
+                  FIG 02
+                </span>
+                Original poster results panel: Kruskal–Wallis annual rainfall comparison (H = 0.679, p = 0.712), full Mann–Whitney U p-value matrix, and meat/export plots.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div className="pixel-box bg-white p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="font-pixel text-[0.6rem] uppercase text-grape">Statistical Scorecard</span>
             <span className="border-2 border-ink bg-paper px-2 py-0.5 font-mono text-xs font-bold">
               Significance Threshold: α = 0.05
@@ -260,6 +352,51 @@ export function CaseStudyVisual({ slug }: { slug: string }) {
 
     return (
       <section className="space-y-6">
+        <div className="pixel-box bg-white p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <span className="font-pixel text-[0.6rem] uppercase text-grape">Photo &amp; Conference Gallery</span>
+            <span className="border-2 border-ink bg-pink px-2 py-0.5 font-mono text-xs font-bold text-white">
+              15th SCiUS Forum · 2025
+            </span>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <figure className="overflow-hidden border-3 border-ink bg-paper">
+              <div className="relative aspect-[4/3] w-full border-b-3 border-ink bg-night">
+                <Image
+                  src="/images/projects/bacteria-bronze-medal.jpg"
+                  alt="Receiving the Bronze Medal on stage at the 15th SCiUS Forum"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 340px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="p-3 text-xs leading-relaxed text-ink/85">
+                <span className="mr-1.5 inline-block border border-ink bg-sun px-1.5 py-0.5 font-pixel text-[0.45rem]">
+                  FIG 01
+                </span>
+                Receiving the Bronze Medal for Oral Presentation at the 15th SCiUS Forum, Ubon Ratchathani University.
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden border-3 border-ink bg-paper">
+              <div className="relative aspect-[4/3] w-full border-b-3 border-ink bg-night">
+                <Image
+                  src="/images/projects/bacteria-oral-presentation.jpg"
+                  alt="Delivering the English oral presentation on acoustic wave frequency and bacterial growth"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 340px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="p-3 text-xs leading-relaxed text-ink/85">
+                <span className="mr-1.5 inline-block border border-ink bg-lime px-1.5 py-0.5 font-pixel text-[0.45rem]">
+                  FIG 02
+                </span>
+                Delivering the English oral presentation and Q&amp;A session on audible sound effects on E. coli and B. cereus.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
         <div className="pixel-box bg-white p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <span className="font-pixel text-[0.6rem] uppercase text-grape">Lab Protocol Blueprint</span>
