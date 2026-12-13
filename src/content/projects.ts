@@ -1,5 +1,12 @@
-// Project cards on the home page. A project with `caseStudy: true` must have a
-// matching file at src/content/projects/<slug>.mdx.
+// Project cards on the home page and structured metadata for case-study pages.
+// A project with `caseStudy: true` must have a matching file at src/content/projects/<slug>.mdx.
+
+export type QuestMetric = {
+  label: string;
+  value: string;
+  sub: string;
+  color: "bg-sun" | "bg-sky" | "bg-pink" | "bg-lime";
+};
 
 export type Project = {
   slug: string;
@@ -10,6 +17,11 @@ export type Project = {
   status: "Done" | "Active" | "Upgrading";
   kind: "main" | "side";
   caseStudy: boolean;
+  role?: string;
+  timeline?: string;
+  location?: string;
+  outcome?: string;
+  metrics?: QuestMetric[];
 };
 
 export const projects: Project[] = [
@@ -18,22 +30,42 @@ export const projects: Project[] = [
     title: "Python Line-Tracing Drone (Tokyo Denki University)",
     summary:
       "Scholarship participant at TDU International Workshop Summer 2025 in Tokyo. Programmed a DJI Tello drone in Python for color-based line tracing and won First Place with an international team (Japan, Taiwan, USA).",
-    tags: ["Python", "Tello Drone", "Line Tracing", "Teamwork"],
+    tags: ["Python", "DJI Tello Drone", "Line Tracing", "Teamwork"],
     year: "2025",
     status: "Done",
     kind: "main",
     caseStudy: true,
+    role: "Scholarship Participant & Developer (Team 1)",
+    timeline: "Jul 27 – Aug 1, 2025",
+    location: "Tokyo Denki University, Tokyo, Japan",
+    outcome: "First Place — Line Trace Competition",
+    metrics: [
+      { label: "Result", value: "1st Place", sub: "Line Trace Competition", color: "bg-sun" },
+      { label: "Location", value: "Tokyo", sub: "Tokyo Denki University", color: "bg-sky" },
+      { label: "Team", value: "4 Nations", sub: "JP · TW · US · TH", color: "bg-pink" },
+      { label: "Core Stack", value: "Python", sub: "DJI Tello Control", color: "bg-lime" },
+    ],
   },
   {
     slug: "royal-ploughing-ceremony",
     title: "Royal Ploughing Ceremony Predictions vs. Official Statistics",
     summary:
       "High-school group research testing ceremony prophecies from 1997–2023 against Thai government rainfall, farm, transport and trade data. Very Good Poster Presentation Award at the 16th Science Research Conference; presented in Tokyo.",
-    tags: ["Data collection", "Kruskal–Wallis", "Mann–Whitney U"],
+    tags: ["Data Collection", "Kruskal–Wallis", "Mann–Whitney U", "Statistics"],
     year: "2024",
     status: "Upgrading",
     kind: "main",
     caseStudy: true,
+    role: "Lead Data & Statistical Analyst",
+    timeline: "2024 – 2025 (Python Rework Ongoing)",
+    location: "Presented in Mahasarakham & Tokyo",
+    outcome: "Very Good Poster Award (16th SRC)",
+    metrics: [
+      { label: "Dataset Span", value: "25 Years", sub: "1997–2023 (excl. 20–21)", color: "bg-sun" },
+      { label: "Gov Sources", value: "5 Agencies", sub: "Unified Multi-Source Table", color: "bg-sky" },
+      { label: "Rainfall Test", value: "p = 0.712", sub: "H = 0.679 (Not Aligned)", color: "bg-pink" },
+      { label: "Recognition", value: "2 Events", sub: "16th SRC + Tokyo Conf.", color: "bg-lime" },
+    ],
   },
   {
     slug: "sound-frequency-bacteria",
