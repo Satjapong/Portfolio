@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Nav } from "@/components/Nav";
 import { PixelSprite } from "@/components/PixelSprite";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -125,8 +126,24 @@ export default function Home() {
             </div>
 
             <div className="pixel-box overflow-hidden bg-white">
-              <div className="border-b-4 border-ink bg-sky/30 px-5 py-3 font-pixel text-[0.55rem] uppercase text-ink">
-                Character Sheet
+              <div className="flex items-center justify-between border-b-4 border-ink bg-sky/30 px-5 py-3">
+                <span className="font-pixel text-[0.55rem] uppercase text-ink">Character Sheet</span>
+                <span className="border-2 border-ink bg-white px-2 py-0.5 font-pixel text-[0.45rem] uppercase text-grape">
+                  ID · CU
+                </span>
+              </div>
+              <div className="flex flex-col items-center border-b-4 border-ink bg-paper/75 px-5 py-5">
+                <div className="relative aspect-[3/4] w-36 overflow-hidden border-4 border-ink bg-white shadow-[4px_4px_0_0_#1d1a2f]">
+                  <Image
+                    src="/profile.jpg"
+                    alt={`${site.name} — Chulalongkorn University CEDT`}
+                    fill
+                    sizes="144px"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <p className="mt-3 font-bold text-ink">{site.name}</p>
+                <p className="font-mono text-xs text-ink/70">CEDT · Chulalongkorn Univ.</p>
               </div>
               <dl className="divide-y-2 divide-ink/15 p-5 text-sm">
                 <div className="pb-3">
