@@ -1,25 +1,22 @@
-// All personal text on the home page lives here, so you can edit it in one place.
-// Lines marked TODO are placeholders: rewrite them in your own words.
+// Personal profile, skills, and awards displayed on the portfolio home page.
 
 export const site = {
   name: "Satjapong Choedchinda",
   shortName: "SATJAPONG",
-  role: "Data & AI Developer in training",
+  role: "Data & AI Engineering Intern Applicant",
   school: "Computer Engineering & Digital Technology (CEDT), Chulalongkorn University",
-  // TODO: one sentence on what you do and what internship you want.
   tagline:
-    "First-year CEDT student with a First Place Python drone award in Tokyo, who likes turning messy data into answers.",
+    "First-year CEDT student at Chulalongkorn University, First Place Python drone winner in Tokyo, turning messy multi-source data into clear statistical answers.",
   email: "satjapong5050@gmail.com",
   github: "https://github.com/Satjapong",
-  linkedin: "", // TODO: add your LinkedIn URL once the profile is created
-  resume: "/resume.pdf", // export the resume doc to PDF and save it as public/resume.pdf
+  linkedin: "",
+  resume: "/resume.pdf",
 };
 
-// TODO: rewrite the About text in your own words (2–3 short paragraphs).
 export const about = [
-  "I'm a first-year student in Computer Engineering and Digital Technology at Chulalongkorn University.",
-  "I got into data through high-school research, where I tested hypotheses with real experiments and statistics, and won First Place in a Python-controlled Tello drone line-tracing competition at Tokyo Denki University.",
-  "I'm looking for a Data/AI internship where I can learn from real datasets and production systems.",
+  "I'm a first-year undergraduate in Computer Engineering and Digital Technology (CEDT) at Chulalongkorn University, where I've already completed core foundations including Discrete Structures and Digital Computer Logic.",
+  "My interest in data started with real-world research—compiling a 25-year multi-source Thai government dataset and testing hypotheses with non-parametric statistics—and grew through winning First Place in a Python-controlled DJI Tello drone line-tracing competition with an international team at Tokyo Denki University.",
+  "I'm looking for a Data or AI Engineering internship where I can work on production data pipelines, analytics, and applied AI systems alongside experienced engineers.",
 ];
 
 export type Stat = { label: string; level: number; note: string };
